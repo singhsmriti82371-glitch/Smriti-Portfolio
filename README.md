@@ -1,5 +1,7 @@
 # Smriti Singh — Personal Portfolio
 
+**Live Portfolio:** [https://smriti-portfolio.onrender.com](https://smriti-portfolio.onrender.com) · [School Achievements](https://smriti-portfolio.onrender.com/#school) · [Certificates](https://smriti-portfolio.onrender.com/#certificates)
+
 Welcome to the repository for my personal portfolio website. I designed and built this site so recruiters, HRs, and collaborators can explore my projects, experience, hackathon achievements, and technical skills quickly on both **desktop and Android**.
 
 ## Why I Built It
