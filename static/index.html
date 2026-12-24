@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="bright">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smriti Singh — Portfolio</title>
+  <link rel="manifest" href="/static/manifest.json" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css?v=5" />
+</head>
+<body>
+
+  <!-- Simple Minimal Header -->
+  <div class="nav-wrap">
+    <header class="navbar">
+      <a href="#top" class="brand" id="nav-name">Smriti Singh</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#journey">Experience</a>
+        <a href="#wins">Wins</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="btn btn-primary btn-sm">Contact</a>
+    </header>
+  </div>
+
+  <main id="top" class="container">
+
+    <!-- HERO (Bright, Simple, Minimal, Round Portrait) -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <span class="role-line" id="hero-role">Full Stack Engineer at Ashbourne Intelligence</span>
+          <h1 class="hero-name" id="hero-name">Smriti Singh</h1>
+          <p class="hero-subtitle" id="hero-headline">
+            B.Tech CSE (AI) Student at SSIPMT, Raipur (2025–2029) · 3× Hackathon Winner · Frontend &amp; AI Developer
+          </p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">View Projects</a>
+            <a id="hero-linkedin" href="https://www.linkedin.com/in/smriti-singh06" target="_blank" rel="noreferrer" class="btn btn-outline">LinkedIn ↗</a>
+            <a id="hero-github" href="https://github.com/singhsmriti82371-glitch" target="_blank" rel="noreferrer" class="btn btn-outline">GitHub ↗</a>
+            <a id="hero-resume" href="#" target="_blank" rel="noreferrer" class="btn btn-soft hidden">Resume PDF ↗</a>
+          </div>
+        </div>
+
+        <div class="portrait-col">
+          <div class="portrait-ring">
+            <img id="hero-photo" class="portrait-img" src="/static/images/desk.jpg" alt="Smriti Singh" />
+          </div>
+          <span class="portrait-meta" id="hero-location">Raipur, Chhattisgarh, India</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT (From LinkedIn PDF Summary) -->
+    <section id="about" class="section">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">About</h2>
+        </div>
+      </div>
+      <div class="about-card">
+        <p class="about-text" id="hero-bio"></p>
+        <div class="meta-row">
+          <span id="meta-college">SSIPMT, Raipur (2025–2029)</span>
+          <span>·</span>
+          <span>Hindi (Native) &amp; English (Professional)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS (Shopping-style sliding carousel) -->
+    <section id="projects" class="section">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">Projects</h2>
+          <p class="sec-sub">Swipe or use arrows to browse all projects.</p>
+        </div>
+        <div class="sec-controls">
+          <button class="arrow-btn" data-slide="track-projects" data-dir="-1" aria-label="Previous projects">‹</button>
+          <button class="arrow-btn" data-slide="track-projects" data-dir="1" aria-label="Next projects">›</button>
+        </div>
+      </div>
+      <input id="search-projects" class="search-input" type="search" placeholder="Search projects…" aria-label="Search projects" />
+      <div id="track-projects" class="carousel-track"></div>
+    </section>
+
+    <!-- EXPERIENCE & EDUCATION (Shopping-style sliding carousel) -->
+    <section id="journey" class="section">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">Experience &amp; Education</h2>
+          <p class="sec-sub">Roles, internships, and education from LinkedIn.</p>
+        </div>
+        <div class="sec-controls">
+          <button class="arrow-btn" data-slide="track-journey" data-dir="-1" aria-label="Previous experience">‹</button>
+          <button class="arrow-btn" data-slide="track-journey" data-dir="1" aria-label="Next experience">›</button>
+        </div>
+      </div>
+      <div id="track-journey" class="carousel-track"></div>
+    </section>
+
+    <!-- HACKATHON WINS (Shopping-style sliding carousel) -->
+    <section id="wins" class="section">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">Hackathon Wins</h2>
+          <p class="sec-sub">Awards and finalist highlights.</p>
+        </div>
+        <div class="sec-controls">
+          <button class="arrow-btn" data-slide="track-wins" data-dir="-1" aria-label="Previous wins">‹</button>
+          <button class="arrow-btn" data-slide="track-wins" data-dir="1" aria-label="Next wins">›</button>
+        </div>
+      </div>
+      <div id="track-wins" class="carousel-track"></div>
+    </section>
+
+    <!-- HACKATHONS PARTICIPATED (Shopping-style sliding carousel) -->
+    <section id="participated" class="section">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">Hackathons Participated</h2>
+          <p class="sec-sub">Events participated across NIT, IIT, IIIT, CGIT, and CSVTU.</p>
+        </div>
+        <div class="sec-controls">
+          <button class="arrow-btn" data-slide="track-participated" data-dir="-1" aria-label="Previous hackathons">‹</button>
+          <button class="arrow-btn" data-slide="track-participated" data-dir="1" aria-label="Next hackathons">›</button>
+        </div>
+      </div>
+      <div id="track-participated" class="carousel-track"></div>
+    </section>
+
+    <!-- SKILLS & CERTIFICATIONS -->
+    <section id="skills" class="section">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">Skills &amp; Certifications</h2>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <h3>Technical Skills</h3>
+          <div id="skills-cloud" class="chip-cloud"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
+            <a id="link-hr" href="https://www.hackerrank.com/profile/singhsmriti82371" target="_blank" rel="noreferrer" class="btn btn-outline btn-sm">HackerRank (4★) ↗</a>
+            <a id="link-lc" href="https://leetcode.com/u/Smriti_Singh_" target="_blank" rel="noreferrer" class="btn btn-outline btn-sm">LeetCode ↗</a>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Certifications</h3>
+          <ul id="certs-list" class="cert-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="contact-card">
+        <div>
+          <h2 class="sec-title">Contact</h2>
+          <p class="sec-sub" id="contact-email-text">singhsmriti82371@gmail.com</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <button id="btn-copy-email" class="btn btn-primary">Copy Email</button>
+          <a id="contact-phone" href="#" class="btn btn-outline hidden"></a>
+          <a id="contact-linkedin" href="https://www.linkedin.com/in/smriti-singh06" target="_blank" rel="noreferrer" class="btn btn-outline">LinkedIn ↗</a>
+          <a id="contact-github" href="https://github.com/singhsmriti82371-glitch" target="_blank" rel="noreferrer" class="btn btn-outline">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span id="footer-copy">© 2026 Smriti Singh</span>
+  </footer>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="mob-nav" aria-label="Mobile navigation">
+    <a href="#top">Home</a>
+    <a href="#projects">Projects</a>
+    <a href="#journey">Experience</a>
+    <a href="#wins">Wins</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- CARD DETAIL MODAL -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <img id="d-img" class="modal-media" src="" alt="" />
+      <div class="modal-body">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+          <div>
+            <span id="d-badge" class="skill-chip" style="background:var(--tint);color:var(--accent)"></span>
+            <h3 id="d-title" style="font-size:22px;font-weight:800;margin:10px 0 4px"></h3>
+            <div id="d-sub" style="font-size:13px;font-weight:700;color:var(--accent)"></div>
+          </div>
+          <button id="d-close" class="arrow-btn" aria-label="Close">✕</button>
+        </div>
+        <p id="d-desc" style="font-size:14px;line-height:1.65;color:var(--muted);margin:14px 0"></p>
+        <div id="d-tags" class="chip-cloud" style="margin-bottom:16px"></div>
+        <div id="d-actions" style="display:flex;flex-wrap:wrap;gap:10px"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIVATE ADMIN LOGIN MODAL (Only opened via /admin) -->
+  <div id="login-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:400px">
+      <div class="modal-body">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <h3 style="font-size:20px;font-weight:800;margin:0">Admin Login</h3>
+          <button id="login-close" class="arrow-btn" aria-label="Close">✕</button>
+        </div>
+        <form id="login-form">
+          <div class="field">
+            <label for="admin-pw">Password</label>
+            <input id="admin-pw" type="password" placeholder="Enter password" required autocomplete="current-password" />
+          </div>
+          <p id="login-err" style="font-size:12px;color:#dc2626;font-weight:700;margin:0 0 10px" class="hidden"></p>
+          <button type="submit" class="btn btn-primary" style="width:100%">Sign In</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRIVATE ADMIN STUDIO MODAL (Only opened via /admin) -->
+  <div id="admin-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card wide">
+      <div style="padding:16px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border)">
+        <h3 style="font-size:20px;font-weight:800;margin:0">Edit Portfolio</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="btn-export-json" class="btn btn-outline btn-sm">Export Backup</button>
+          <button id="btn-admin-logout" class="btn btn-outline btn-sm">Logout</button>
+          <button id="admin-close" class="arrow-btn" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="admin-tabs">
+        <button class="tab-btn active" data-tab="profile">Profile &amp; Photo</button>
+        <button class="tab-btn" data-tab="projects">Projects</button>
+        <button class="tab-btn" data-tab="journey">Experience</button>
+        <button class="tab-btn" data-tab="wins">Wins</button>
+        <button class="tab-btn" data-tab="participated">Hackathons</button>
+        <button class="tab-btn" data-tab="settings">Password</button>
+      </div>
+      <div id="admin-content" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+  <script src="/static/app.js?v=5"></script>
+</body>
+</html>

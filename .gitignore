@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+portfolio.db
+portfolio.db-wal
+portfolio.db-shm
+.env
+.DS_Store
