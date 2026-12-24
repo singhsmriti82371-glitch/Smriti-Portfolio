@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/styles.css?v=5" />
+  <link rel="stylesheet" href="/static/styles.css?v=6" />
 </head>
 <body>
 
@@ -22,7 +22,8 @@
         <a href="#projects">Projects</a>
         <a href="#journey">Experience</a>
         <a href="#wins">Wins</a>
-        <a href="#skills">Skills</a>
+        <a href="#school">School</a>
+        <a href="#certificates">Certificates</a>
         <a href="#contact">Contact</a>
       </nav>
       <a href="#contact" class="btn btn-primary btn-sm">Contact</a>
@@ -133,6 +134,36 @@
         </div>
       </div>
       <div id="track-participated" class="carousel-track"></div>
+    </section>
+
+    <!-- SCHOOL ACHIEVEMENTS (Shopping-style sliding carousel: NCC, Robotics, Debate, Sports) -->
+    <section id="school" class="section">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">School Achievements</h2>
+          <p class="sec-sub">NCC, robotics certificates, debate, sports, and school academics.</p>
+        </div>
+        <div class="sec-controls">
+          <button class="arrow-btn" data-slide="track-school" data-dir="-1" aria-label="Previous school achievements">‹</button>
+          <button class="arrow-btn" data-slide="track-school" data-dir="1" aria-label="Next school achievements">›</button>
+        </div>
+      </div>
+      <div id="track-school" class="carousel-track"></div>
+    </section>
+
+    <!-- CERTIFICATES & PHOTO GALLERY (Shopping-style sliding carousel) -->
+    <section id="certificates" class="section">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">Certificates &amp; Photos</h2>
+          <p class="sec-sub">Swipe through certificates, awards, and project moments. Click any card to view full size.</p>
+        </div>
+        <div class="sec-controls">
+          <button class="arrow-btn" data-slide="track-certificates" data-dir="-1" aria-label="Previous certificates">‹</button>
+          <button class="arrow-btn" data-slide="track-certificates" data-dir="1" aria-label="Next certificates">›</button>
+        </div>
+      </div>
+      <div id="track-certificates" class="carousel-track"></div>
     </section>
 
     <!-- SKILLS & CERTIFICATIONS -->
@@ -246,6 +277,8 @@
         <button class="tab-btn" data-tab="journey">Experience</button>
         <button class="tab-btn" data-tab="wins">Wins</button>
         <button class="tab-btn" data-tab="participated">Hackathons</button>
+        <button class="tab-btn" data-tab="school">School</button>
+        <button class="tab-btn" data-tab="certificates">Certificates &amp; Photos</button>
         <button class="tab-btn" data-tab="settings">Password</button>
       </div>
       <div id="admin-content" class="modal-body"></div>
@@ -253,6 +286,6 @@
   </div>
 
   <div id="toast"></div>
-  <script src="/static/app.js?v=5"></script>
+  <script src="/static/app.js?v=6"></script>
 </body>
 </html>

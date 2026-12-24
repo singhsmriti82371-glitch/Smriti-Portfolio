@@ -21,7 +21,7 @@ UPLOAD_DIR = STATIC_DIR / "uploads"
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 DEFAULT_ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD", "smriti2026")
-ALLOWED_SECTIONS = ("projects", "wins", "participated", "journey")
+ALLOWED_SECTIONS = ("projects", "journey", "wins", "participated", "school", "certificates")
 DEFAULT_THEME = "bright"
 ALLOWED_THEMES = ("bright", "peach", "lavender", "sage")
 ALLOWED_IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
@@ -266,6 +266,61 @@ def init_db_on_conn(conn: sqlite3.Connection) -> None:
                 image_url, live_url, code_url, tags_json, sort_order, updated_at
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             [(s, t, sub, b, dl, d, img, lv, cd, json.dumps(tg), so, ts) for s, t, sub, b, dl, d, img, lv, cd, tg, so in seed_items],
+        )
+
+    # Ensure newly added School Achievements & Certificates sections are seeded on existing DBs too
+    if cur.execute("SELECT COUNT(*) FROM items WHERE section = 'school'").fetchone()[0] == 0:
+        ts = now_iso()
+        school_seed = [
+            ("school", "NCC Certificate", "National Cadet Corps", "School", "School",
+             "Earned NCC certification demonstrating discipline, teamwork, and leadership. Upload your real NCC certificate photo here via /admin.",
+             "/static/images/award.jpg", "", "", ["NCC", "Leadership", "School"], 1),
+            ("school", "Robotics Certificates", "Robotics & Electronics", "Robotics", "School",
+             "School-level robotics certificates and hands-on electronics participation. Upload your real certificate photo here via /admin.",
+             "/static/images/scanner.jpg", "", "", ["Robotics", "Arduino", "School"], 2),
+            ("school", "Debate & Sports Achievements", "Co-Curricular Excellence", "Achievement", "School",
+             "Active participation and recognition in school debate competitions and sports events.",
+             "/static/images/hackathon.jpg", "", "", ["Debate", "Sports", "School"], 3),
+            ("school", "Higher Secondary (PCM)", "Holy Cross, Byron Bazar, Raipur", "Academics", "School",
+             "Completed Mathematics (PCM stream) at Holy Cross, Byron Bazar, Raipur, Chhattisgarh.",
+             "/static/images/desk.jpg", "", "", ["PCM", "Holy Cross"], 4),
+        ]
+        cur.executemany(
+            """INSERT INTO items (
+                section, title, subtitle, badge, date_label, description,
+                image_url, live_url, code_url, tags_json, sort_order, updated_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            [(s, t, sub, b, dl, d, img, lv, cd, json.dumps(tg), so, ts) for s, t, sub, b, dl, d, img, lv, cd, tg, so in school_seed],
+        )
+
+    if cur.execute("SELECT COUNT(*) FROM items WHERE section = 'certificates'").fetchone()[0] == 0:
+        ts = now_iso()
+        cert_seed = [
+            ("certificates", "NASA Space Apps Challenge", "Certificate", "Verified", "2026",
+             "Replace this image with your real NASA Space Apps Challenge certificate photo in /admin.",
+             "/static/images/earthnex.jpg", "", "", ["NASA", "Certificate"], 1),
+            ("certificates", "Lenovo LEAP Challenge 2026", "3rd Position Certificate", "3rd Place", "2026",
+             "Replace this image with your real Lenovo LEAP 2026 certificate photo in /admin.",
+             "/static/images/award.jpg", "", "", ["Lenovo LEAP", "Winner"], 2),
+            ("certificates", "SSIPMT Project Expo", "1st Position Certificate", "1st Place", "2026",
+             "Replace this image with your real Project Expo 1st position certificate photo in /admin.",
+             "/static/images/award.jpg", "", "", ["Project Expo", "1st Place"], 3),
+            ("certificates", "AI Training Certificate", "Artificial Intelligence", "Certificate", "2026",
+             "Replace this image with your real AI training certificate photo in /admin.",
+             "/static/images/desk.jpg", "", "", ["AI", "Training"], 4),
+            ("certificates", "Avishkar Certificate", "Participation Certificate", "Certificate", "2026",
+             "Replace this image with your real Avishkar participation certificate photo in /admin.",
+             "/static/images/hackathon.jpg", "", "", ["Avishkar", "Innovation"], 5),
+            ("certificates", "Arduino, IoT & Raspberry Pi", "Hardware Workshops", "Certificate", "2026",
+             "Replace this image with your real Arduino, IoT & Raspberry Pi workshop certificates in /admin.",
+             "/static/images/scanner.jpg", "", "", ["Arduino", "IoT", "Raspberry Pi"], 6),
+        ]
+        cur.executemany(
+            """INSERT INTO items (
+                section, title, subtitle, badge, date_label, description,
+                image_url, live_url, code_url, tags_json, sort_order, updated_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            [(s, t, sub, b, dl, d, img, lv, cd, json.dumps(tg), so, ts) for s, t, sub, b, dl, d, img, lv, cd, tg, so in cert_seed],
         )
 
     conn.commit()

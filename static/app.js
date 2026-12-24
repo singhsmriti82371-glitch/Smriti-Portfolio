@@ -8,6 +8,8 @@ const SECTION_LABELS = {
   journey: "Experience & Education",
   wins: "Hackathon Wins",
   participated: "Hackathons Participated",
+  school: "School Achievements",
+  certificates: "Certificates & Photos",
 };
 
 function esc(v) {
@@ -161,7 +163,7 @@ function renderCarousel(sectionKey) {
 
 function renderAll() {
   renderProfile();
-  ["projects", "journey", "wins", "participated"].forEach(renderCarousel);
+  ["projects", "journey", "wins", "participated", "school", "certificates"].forEach(renderCarousel);
 }
 
 async function loadPortfolio() {

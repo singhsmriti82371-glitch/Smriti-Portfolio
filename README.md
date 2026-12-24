@@ -17,6 +17,8 @@ Instead of maintaining a static resume page, I wanted a fast, minimal, and easy-
 - **Projects** — Live links and source repositories for GoldenMinute AI, CYBERNEXUS X, EARTHNEX AI, Bridge AI, Smart Page Scanner, and FACENOVA AI
 - **Experience & Education** — Ashbourne Intelligence, CodeAlpha, CREWAVE, OnPoint Media, SSIPMT Raipur, and Holy Cross Byron Bazar
 - **Hackathon Wins & Participation** — 9+ hackathons led, 3× wins, including SSIPMT Project Expo (1st), Lenovo LEAP Challenge 2026 (3rd), CGIT Technical Competition (Winner), IIIT HackOSoul (Top 50/642), and SIH Internal Round Qualified
+- **School Achievements** — NCC certificate, robotics certificates, debate, sports, and Higher Secondary (PCM) at Holy Cross, Byron Bazar
+- **Certificates & Photos Gallery** — Swipeable gallery of my certificates and event moments (click any card to view full size)
 - **Skills & Certifications** — Full technical stack, HackerRank (4★), LeetCode, and certificates
 - **Contact** — One-tap email copy, LinkedIn, and GitHub
 
