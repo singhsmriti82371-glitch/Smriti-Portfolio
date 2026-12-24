@@ -1,44 +1,49 @@
 # Smriti Singh — Personal Portfolio
 
-> **Live Website (Render):** *(updating after deploy)*
+Welcome to the repository for my personal portfolio website. I designed and built this site so recruiters, HRs, and collaborators can explore my projects, experience, hackathon achievements, and technical skills quickly on both **desktop and Android**.
 
-A clean, bright, minimal, mobile-friendly (**Desktop + Android PWA**) personal portfolio built with **FastAPI**, **SQLite**, and **HTML / CSS / Vanilla JS**. Showcases Smriti Singh's projects, experience, education, hackathon wins, hackathons participated, skills, certifications, and contact links — all sourced directly from her LinkedIn profile.
+## Why I Built It
 
-## Features
+Instead of maintaining a static resume page, I wanted a fast, minimal, and easy-to-navigate portfolio that I can keep updated myself as I ship new projects and win hackathons.
 
-- **Bright, Minimal UI/UX:** Clean white cards, uniform **`Plus Jakarta Sans`** typography (+ subtle `JetBrains Mono` dates), round full-color profile portrait frame, and responsive mobile bottom navigation.
-- **Shopping-Style Sliding Carousels:** Smooth horizontal swipe / arrow-controlled carousels for:
-  - **Projects** *(with instant search bar & detail modal)*
-  - **Experience & Education**
-  - **Hackathon Wins**
-  - **Hackathons Participated**
-- **Private Hidden Admin Panel (`/admin`):** Zero Admin buttons appear on the public website. The owner can visit `/admin` directly to edit profile details, upload a real portrait or card photos from phone/PC, add/edit/delete carousel cards, switch bright color themes, change the password, and export a JSON backup.
-- **Installable Android PWA:** Includes `manifest.json` and `sw.js`.
+- **Clean, minimal reading experience:** Bright light theme, uniform `Plus Jakarta Sans` typography, round portrait framing, and clear sections without visual clutter.
+- **Mobile-first & installable (PWA):** Works smoothly on Android browsers with bottom navigation and can be added to the home screen like an app.
+- **Interactive horizontal carousels:** Smooth swipe and arrow-controlled carousels for **Projects** (with instant search and a detail modal), **Experience & Education**, **Hackathon Wins**, and **Hackathons Participated**.
+- **Self-managed private backend (`/admin`):** I built a password-protected admin editor with FastAPI and SQLite so I can update my profile, upload new photos from my phone or laptop, add/edit/delete project cards, and export JSON backups without editing source code. The admin route is hidden from public visitors.
+
+## What You'll Find Inside
+
+- **About** — My background as a B.Tech CSE (AI) student at SSIPMT, Raipur (2025–2029) and Full Stack Engineer at Ashbourne Intelligence
+- **Projects** — Live links and source repositories for GoldenMinute AI, CYBERNEXUS X, EARTHNEX AI, Bridge AI, Smart Page Scanner, and FACENOVA AI
+- **Experience & Education** — Ashbourne Intelligence, CodeAlpha, CREWAVE, OnPoint Media, SSIPMT Raipur, and Holy Cross Byron Bazar
+- **Hackathon Wins & Participation** — 9+ hackathons led, 3× wins, including SSIPMT Project Expo (1st), Lenovo LEAP Challenge 2026 (3rd), CGIT Technical Competition (Winner), IIIT HackOSoul (Top 50/642), and SIH Internal Round Qualified
+- **Skills & Certifications** — Full technical stack, HackerRank (4★), LeetCode, and certificates
+- **Contact** — One-tap email copy, LinkedIn, and GitHub
 
 ## Tech Stack
 
-- **Frontend:** HTML5, CSS3, Vanilla JavaScript, Google Fonts (`Plus Jakarta Sans`, `JetBrains Mono`)
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript, Progressive Web App (`manifest.json` + `sw.js`)
 - **Backend:** Python 3, FastAPI, Uvicorn
-- **Database:** SQLite *(auto-initialized and seeded on first startup)*
-- **Hosting:** Render (`render.yaml` Blueprint)
+- **Database:** SQLite (auto-initialized and seeded on startup)
+- **Deployment:** Render (`render.yaml` Blueprint)
 
 ## Project Structure
 
 ```text
 Smriti-Portfolio/
-├── server.py
-├── requirements.txt
-├── render.yaml
+├── server.py           # FastAPI backend, SQLite database & private /admin API
+├── requirements.txt    # Python dependencies
+├── render.yaml         # Render Blueprint deployment config
 ├── .gitignore
 ├── LICENSE
 ├── README.md
 └── static/
-    ├── index.html
-    ├── styles.css
-    ├── app.js
-    ├── manifest.json
-    ├── sw.js
-    └── images/
+    ├── index.html      # Portfolio layout
+    ├── styles.css      # Bright minimal responsive styling
+    ├── app.js          # Carousels, search, modal & /admin editor logic
+    ├── manifest.json   # Android PWA manifest
+    ├── sw.js           # Service worker
+    └── images/         # Portfolio photos & project previews
 ```
 
 ## Run Locally
@@ -48,16 +53,15 @@ pip install -r requirements.txt
 python server.py
 ```
 
-Open **`http://127.0.0.1:8050`** *(private editor: **`http://127.0.0.1:8050/admin`**).*
+Open **`http://127.0.0.1:8050`** in your browser. To configure your own admin password before deploying, set the `ADMIN_PASSWORD` environment variable.
 
-## Deploy to Render (Free)
+## Connect With Me
 
-1. Open https://dashboard.render.com → **New + → Blueprint**.
-2. Connect **`singhsmriti82371-glitch/Smriti-Portfolio`**.
-3. Set the **`ADMIN_PASSWORD`** environment variable to your own private password in the Render dashboard.
-4. Click **Apply / Deploy**.
-
-> **Note:** On Render's Free tier, uploaded images and SQLite edits stay saved while the instance is active; use **Export Backup** inside `/admin` anytime to keep a JSON copy.
+- **Email:** [singhsmriti82371@gmail.com](mailto:singhsmriti82371@gmail.com)
+- **LinkedIn:** [linkedin.com/in/smriti-singh06](https://www.linkedin.com/in/smriti-singh06)
+- **GitHub:** [github.com/singhsmriti82371-glitch](https://github.com/singhsmriti82371-glitch)
+- **HackerRank:** [hackerrank.com/profile/singhsmriti82371](https://www.hackerrank.com/profile/singhsmriti82371)
+- **LeetCode:** [leetcode.com/u/Smriti_Singh_](https://leetcode.com/u/Smriti_Singh_)
 
 ## License
 
