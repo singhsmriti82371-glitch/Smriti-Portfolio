@@ -11,7 +11,7 @@ Instead of maintaining a static resume page, I wanted a fast, minimal, and easy-
 - **Clean, minimal reading experience:** Bright light theme, uniform `Plus Jakarta Sans` typography, round portrait framing, and clear sections without visual clutter.
 - **Mobile-first & installable (PWA):** Works smoothly on Android browsers with bottom navigation and can be added to the home screen like an app.
 - **Interactive horizontal carousels:** Smooth swipe and arrow-controlled carousels for **Projects** (with instant search and a detail modal), **Experience & Education**, **Hackathon Wins**, and **Hackathons Participated**.
-- **Self-managed private backend (`/admin`):** I built a password-protected admin editor with FastAPI and SQLite so I can update my profile, upload new photos from my phone or laptop, add/edit/delete project cards, and export JSON backups without editing source code. The admin route is hidden from public visitors.
+- **Self-managed private backend (`/admin`):** I built a password-protected admin editor in Python so I can update my profile, upload new photos from my phone or laptop, add/edit/delete project cards, and export JSON backups without editing source code. The admin route is hidden from public visitors.
 
 ## What You'll Find Inside
 
@@ -24,12 +24,12 @@ Instead of maintaining a static resume page, I wanted a fast, minimal, and easy-
 - **Skills & Certifications** — Full technical stack, HackerRank (4★), LeetCode, and certificates
 - **Contact** — One-tap email copy, LinkedIn, and GitHub
 
-## Tech Stack
+## Languages & Skills
 
-- **Frontend:** HTML5, CSS3, Vanilla JavaScript, Progressive Web App (`manifest.json` + `sw.js`)
-- **Backend:** Python 3, FastAPI, Uvicorn
-- **Database:** SQLite (auto-initialized and seeded on startup)
-- **Deployment:** Render (`render.yaml` Blueprint)
+- **Web & Scripting:** JavaScript, HTML, CSS, Python, PHP
+- **Core Programming:** C, Java
+- **Database & AI:** MySQL, AI Prompt Engineering
+- **Hosting:** Render (`render.yaml`)
 
 ## Project Structure
 
