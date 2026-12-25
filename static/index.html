@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/styles.css?v=7" />
+  <link rel="stylesheet" href="/static/styles.css?v=8" />
 </head>
 <body>
 
@@ -52,6 +52,7 @@
         <div class="portrait-col">
           <div class="portrait-ring">
             <img id="hero-photo" class="portrait-img" src="/static/images/smriti-portrait.jpg" alt="Smriti Singh" />
+            <button type="button" id="btn-edit-hero-photo" class="admin-only hero-edit-btn" title="Change profile photo">✎ Change Photo</button>
           </div>
           <span class="portrait-meta" id="hero-location">Raipur, Chhattisgarh, India</span>
         </div>
@@ -159,6 +160,7 @@
           <p class="sec-sub">Swipe through certificates, awards, and project moments. Click any card to view full size.</p>
         </div>
         <div class="sec-controls">
+          <button type="button" id="btn-quick-add-cert" class="btn btn-primary btn-sm admin-only sec-add-btn">+ Add Photo</button>
           <button class="arrow-btn" data-slide="track-certificates" data-dir="-1" aria-label="Previous certificates">‹</button>
           <button class="arrow-btn" data-slide="track-certificates" data-dir="1" aria-label="Next certificates">›</button>
         </div>
@@ -267,6 +269,8 @@
         <h3 style="font-size:20px;font-weight:800;margin:0">Edit Portfolio</h3>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button id="btn-export-json" class="btn btn-outline btn-sm">Export Backup</button>
+          <button id="btn-import-json" class="btn btn-outline btn-sm">Import Backup</button>
+          <input type="file" id="import-json-file" accept=".json,application/json" class="hidden" />
           <button id="btn-admin-logout" class="btn btn-outline btn-sm">Logout</button>
           <button id="admin-close" class="arrow-btn" aria-label="Close">✕</button>
         </div>
@@ -285,7 +289,76 @@
     </div>
   </div>
 
+  <!-- PHOTO EDITOR MODAL (Rotate, Flip, Zoom, Crop & Upload from Phone) -->
+  <div id="photo-editor-modal" class="modal-backdrop" role="dialog" aria-modal="true" style="z-index:95">
+    <div class="modal-card" style="max-width:520px">
+      <div style="padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)">
+        <h3 style="font-size:18px;font-weight:800;margin:0">Edit Photo</h3>
+        <button type="button" id="pe-close" class="arrow-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" style="padding:18px 20px">
+        <div class="pe-stage">
+          <canvas id="pe-canvas" width="800" height="500"></canvas>
+        </div>
+        <div class="pe-aspect-row">
+          <button type="button" class="btn btn-outline btn-sm pe-aspect active" data-aspect="original">Full</button>
+          <button type="button" class="btn btn-outline btn-sm pe-aspect" data-aspect="card">Card (16:10)</button>
+          <button type="button" class="btn btn-outline btn-sm pe-aspect" data-aspect="circle">Circle (1:1)</button>
+        </div>
+        <div class="pe-tools">
+          <button type="button" id="pe-rot-left" class="btn btn-outline btn-sm">↺ Left</button>
+          <button type="button" id="pe-rot-right" class="btn btn-outline btn-sm">↻ Right</button>
+          <button type="button" id="pe-flip" class="btn btn-outline btn-sm">⇄ Flip</button>
+          <button type="button" id="pe-reset" class="btn btn-outline btn-sm">Reset</button>
+        </div>
+        <div class="field" style="margin:12px 0 14px">
+          <label for="pe-zoom">Zoom: <span id="pe-zoom-val">1.0×</span></label>
+          <input id="pe-zoom" type="range" min="1" max="2.5" step="0.05" value="1" />
+        </div>
+        <div class="pe-pan-row" id="pe-pan-wrap">
+          <div class="field" style="margin:0;flex:1">
+            <label for="pe-pan-x">Left / Right</label>
+            <input id="pe-pan-x" type="range" min="-100" max="100" step="1" value="0" />
+          </div>
+          <div class="field" style="margin:0;flex:1">
+            <label for="pe-pan-y">Up / Down</label>
+            <input id="pe-pan-y" type="range" min="-100" max="100" step="1" value="0" />
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px">
+          <button type="button" id="pe-cancel" class="btn btn-outline">Cancel</button>
+          <button type="button" id="pe-apply" class="btn btn-primary">Apply &amp; Upload</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO FOLDER PICKER MODAL -->
+  <div id="folder-picker-modal" class="modal-backdrop" role="dialog" aria-modal="true" style="z-index:92">
+    <div class="modal-card wide" style="max-width:780px">
+      <div style="padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--border)">
+        <h3 style="font-size:18px;font-weight:800;margin:0">Choose from Portfolio Folder</h3>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button type="button" id="fp-upload-phone" class="btn btn-primary btn-sm">📱 Upload from Phone</button>
+          <button type="button" id="fp-close" class="arrow-btn" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="modal-body" style="padding:16px 20px">
+        <div id="fp-grid" class="fp-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING ADMIN BAR (Only visible after /admin login) -->
+  <div id="admin-bar" class="admin-only admin-bar">
+    <span class="admin-bar-dot"></span>
+    <span class="admin-bar-label">Edit Mode</span>
+    <button type="button" id="ab-add-photo" class="btn btn-primary btn-sm">+ Photo</button>
+    <button type="button" id="ab-open" class="btn btn-outline btn-sm">Editor</button>
+    <button type="button" id="ab-logout" class="btn btn-outline btn-sm">Exit</button>
+  </div>
+
   <div id="toast"></div>
-  <script src="/static/app.js?v=7"></script>
+  <script src="/static/app.js?v=8"></script>
 </body>
 </html>

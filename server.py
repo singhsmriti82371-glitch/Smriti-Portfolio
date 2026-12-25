@@ -25,7 +25,7 @@ ALLOWED_SECTIONS = ("projects", "journey", "wins", "participated", "school", "ce
 DEFAULT_THEME = "bright"
 ALLOWED_THEMES = ("bright", "peach", "lavender", "sage")
 ALLOWED_IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
-MAX_UPLOAD_BYTES = 8 * 1024 * 1024
+MAX_UPLOAD_BYTES = 12 * 1024 * 1024
 
 app = FastAPI(title="Smriti Singh — Portfolio & Admin Studio", version="1.0.0")
 app.add_middleware(
@@ -646,11 +646,106 @@ async def upload_photo(file: UploadFile = File(...), token: str = Depends(requir
     if not data:
         raise HTTPException(status_code=400, detail="Empty file")
     if len(data) > MAX_UPLOAD_BYTES:
-        raise HTTPException(status_code=413, detail="Image too large (max 8 MB)")
+        raise HTTPException(status_code=413, detail="Image too large (max 12 MB)")
     fname = f"upload_{uuid.uuid4().hex[:10]}{ext}"
     dest = UPLOAD_DIR / fname
     dest.write_bytes(data)
     return {"url": f"/static/uploads/{fname}", "filename": fname, "bytes": len(data)}
+
+
+@app.get("/api/admin/images")
+def list_images(token: str = Depends(require_admin)):
+    results: List[Dict[str, Any]] = []
+    images_dir = STATIC_DIR / "images"
+    for folder, prefix, source in ((UPLOAD_DIR, "/static/uploads/", "uploads"), (images_dir, "/static/images/", "images")):
+        if not folder.exists():
+            continue
+        files = sorted(
+            [f for f in folder.iterdir() if f.is_file() and f.suffix.lower() in ALLOWED_IMAGE_EXTS],
+            key=lambda p: p.stat().st_mtime,
+            reverse=True,
+        )
+        for f in files:
+            st = f.stat()
+            results.append({
+                "name": f.name,
+                "url": f"{prefix}{f.name}",
+                "source": source,
+                "bytes": st.st_size,
+            })
+    return {"images": results}
+
+
+class BackupImportIn(BaseModel):
+    profile: Optional[Dict[str, Any]] = None
+    items: Optional[List[Dict[str, Any]]] = None
+
+
+@app.post("/api/admin/import")
+def import_backup(payload: BackupImportIn, token: str = Depends(require_admin)):
+    conn = get_db()
+    cur = conn.cursor()
+    ts = now_iso()
+    if payload.profile:
+        p = payload.profile
+        theme = p.get("theme", DEFAULT_THEME)
+        if theme not in ALLOWED_THEMES:
+            theme = DEFAULT_THEME
+        cur.execute(
+            """UPDATE profile SET
+                name=?, greeting=?, headline=?, bio=?, location=?, college=?, email=?, phone=?, show_phone=?,
+                linkedin=?, github=?, hackerrank=?, leetcode=?, photo_url=?, resume_url=?, theme=?,
+                skills_json=?, certs_json=?, updated_at=?
+            WHERE id = 1""",
+            (
+                str(p.get("name", "Smriti Singh")).strip(),
+                str(p.get("greeting", "")).strip(),
+                str(p.get("headline", "")).strip(),
+                str(p.get("bio", "")).strip(),
+                str(p.get("location", "")).strip(),
+                str(p.get("college", "")).strip(),
+                str(p.get("email", "")).strip(),
+                str(p.get("phone", "")).strip(),
+                1 if p.get("show_phone") else 0,
+                str(p.get("linkedin", "")).strip(),
+                str(p.get("github", "")).strip(),
+                str(p.get("hackerrank", "")).strip(),
+                str(p.get("leetcode", "")).strip(),
+                str(p.get("photo_url", "")).strip(),
+                str(p.get("resume_url", "")).strip(),
+                theme,
+                json.dumps([str(s).strip() for s in (p.get("skills") or []) if str(s).strip()]),
+                json.dumps([str(c).strip() for c in (p.get("certs") or []) if str(c).strip()]),
+                ts,
+            ),
+        )
+    if payload.items is not None:
+        valid_items = [it for it in payload.items if isinstance(it, dict) and it.get("section") in ALLOWED_SECTIONS and str(it.get("title", "")).strip()]
+        cur.execute("DELETE FROM items")
+        for idx, it in enumerate(valid_items, start=1):
+            cur.execute(
+                """INSERT INTO items (
+                    section, title, subtitle, badge, date_label, description,
+                    image_url, live_url, code_url, tags_json, sort_order, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                (
+                    it["section"],
+                    str(it.get("title", "")).strip(),
+                    str(it.get("subtitle", "")).strip(),
+                    str(it.get("badge", "")).strip(),
+                    str(it.get("date_label", "")).strip(),
+                    str(it.get("description", "")).strip(),
+                    str(it.get("image_url", "")).strip(),
+                    str(it.get("live_url", "")).strip(),
+                    str(it.get("code_url", "")).strip(),
+                    json.dumps([str(t).strip() for t in (it.get("tags") or []) if str(t).strip()]),
+                    int(it.get("sort_order") or idx),
+                    ts,
+                ),
+            )
+    conn.commit()
+    conn.close()
+    return {"ok": True}
 
 
 @app.get("/api/admin/export")
