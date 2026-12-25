@@ -123,8 +123,8 @@ def init_db_on_conn(conn: sqlite3.Connection) -> None:
         skills = [
             "JavaScript", "HTML", "CSS", "Python", "C", "Java",
             "AI Prompt Engineering", "MySQL", "PHP",
-            "DSA & OOP", "Arduino", "Raspberry Pi", "ESP32-CAM", "IoT",
-            "Debate", "Sports",
+            "DSA & OOP", "Machine Learning", "AI Agents", "OpenCV", "MediaPipe",
+            "Arduino", "Raspberry Pi", "ESP32-CAM", "IoT", "Debate", "Sports",
         ]
         certs = [
             "NASA Space Apps Challenge",
@@ -175,7 +175,7 @@ def init_db_on_conn(conn: sqlite3.Connection) -> None:
              "Agentic AI investigation workspace with interactive intelligence graph, SHA-256 tamper-evident vault, and draft Section 79(3)(b) notice exports.",
              "/static/images/cybernexus.jpg", "https://cybernexus-x-jv8z.onrender.com",
              "https://github.com/singhsmriti82371-glitch/CYBERNEXUS-X",
-             ["Python", "JavaScript", "AI Prompt Engineering"], 2),
+             ["Python", "JavaScript", "AI Prompt Engineering", "AI Agents"], 2),
             ("projects", "EARTHNEX AI", "Earth System Intelligence", "Live Web App", "2026",
              "Interactive climate & hazard dashboard combining live NASA/USGS events, AQI telemetry, mineral deposits, and river pollution pathways.",
              "/static/images/earthnex.jpg", "https://earthnex-ai.onrender.com",
@@ -185,17 +185,17 @@ def init_db_on_conn(conn: sqlite3.Connection) -> None:
              "Inclusive emergency dispatch app designed for blind, deaf, non-verbal, and motor-impaired users with gestures, captions & live real-time alerts.",
              "/static/images/bridge.jpg", "https://bridge-ai-dvvy.onrender.com",
              "https://github.com/singhsmriti82371-glitch/Bridge-AI",
-             ["Python", "JavaScript", "HTML", "CSS", "PWA"], 4),
+             ["Python", "JavaScript", "HTML", "CSS", "PWA", "MediaPipe"], 4),
             ("projects", "Smart Page Scanner", "IoT Automated Book Scanner", "Hardware", "2026",
              "Automated page-turning and capture prototype built using Arduino Uno, IR obstacle sensor, servo motor, ESP32-CAM, and Python web receiver.",
              "/static/images/scanner.jpg", "",
              "https://github.com/singhsmriti82371-glitch/Smart-Page-Scanner",
              ["Python", "C", "Arduino Uno", "ESP32-CAM", "IR Sensor", "IoT"], 5),
             ("projects", "FACENOVA AI", "Face Liveness & Tracking", "Vision AI", "2026",
-             "Real-time multi-face detection, tracking, and facial-challenge verification (blink, smile, head turn).",
+             "Real-time multi-face detection, tracking, and facial-challenge verification (blink, smile, head turn) powered by OpenCV & MediaPipe.",
              "/static/images/desk.jpg", "",
              "https://github.com/singhsmriti82371-glitch/FACENOVA-AI",
-             ["Python", "AI Prompt Engineering"], 6),
+             ["Python", "OpenCV", "MediaPipe", "AI Prompt Engineering"], 6),
 
             # 2. HACKATHON WINS
             ("wins", "SSIPMT Project Expo", "1st Position Winner", "1st Place", "2026",

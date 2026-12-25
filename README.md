@@ -27,7 +27,7 @@ Instead of maintaining a static resume page, I wanted a fast, minimal, and easy-
 ## Languages & Skills
 
 - **Coding Languages:** JavaScript, HTML, CSS, Python, C, Java, AI Prompt Engineering, MySQL, PHP
-- **Other Skills & Tools:** DSA & OOP, Arduino, Raspberry Pi, ESP32-CAM, IoT, Debate, Sports
+- **Other Skills & Tools:** DSA & OOP, Machine Learning, AI Agents, OpenCV, MediaPipe, Arduino, Raspberry Pi, ESP32-CAM, IoT, Debate, Sports
 - **Hosting:** Render (`render.yaml`)
 
 ## Project Structure
