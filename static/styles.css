@@ -221,6 +221,7 @@ body {
   height: 100%;
   border-radius: 9999px;
   object-fit: cover;
+  object-position: center 15%;
   display: block;
   background: var(--tint);
 }
@@ -386,6 +387,18 @@ body {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.card-media img[src*="iiit-naya-raipur-gate"],
+.card-media img[src*="campus-poster-frame"],
+.card-media img[src*="hackathon-judging"],
+.card-media img[src*="iiit-podium-talk"] {
+  object-position: center 22%;
+}
+
+.card-media img[src*="cert-"] {
+  object-fit: contain;
+  background: #0F172A;
 }
 
 .card-badge {
@@ -589,10 +602,10 @@ footer {
 
 .modal-media {
   width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  max-height: 62vh;
+  object-fit: contain;
   display: block;
-  background: var(--tint);
+  background: #0F172A;
 }
 
 .modal-body { padding: 22px; }

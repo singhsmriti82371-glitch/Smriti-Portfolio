@@ -74,7 +74,7 @@ function renderProfile() {
   setText("footer-copy", `© 2026 ${p.name}`);
 
   const photo = document.getElementById("hero-photo");
-  if (photo) photo.src = p.photo_url || "/static/images/desk.jpg";
+  if (photo) photo.src = p.photo_url || "/static/images/smriti-portrait.jpg";
 
   const setLink = (id, url) => {
     const el = document.getElementById(id);
