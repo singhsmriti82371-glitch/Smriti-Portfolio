@@ -16,7 +16,7 @@ Instead of maintaining a static resume page, I wanted a fast, minimal, and easy-
 ## What You'll Find Inside
 
 - **About** — My background as a B.Tech CSE (AI) student at SSIPMT, Raipur (2025–2029) and Full Stack Engineer at Ashbourne Intelligence
-- **Projects** — Live links and source repositories for GoldenMinute AI, CYBERNEXUS X, EARTHNEX AI, Bridge AI, Smart Page Scanner, and FACENOVA AI
+- **Projects** — Live links and source repositories for SkillLens AI, GoldenMinute AI, CYBERNEXUS X, EARTHNEX AI, Bridge AI, Smart Page Scanner, and FACENOVA AI
 - **Experience & Education** — Ashbourne Intelligence, CodeAlpha, CREWAVE, OnPoint Media, SSIPMT Raipur, and Holy Cross Byron Bazar
 - **Hackathon Wins & Participation** — 9+ hackathons led, 3× wins, including SSIPMT Project Expo (1st), Lenovo LEAP Challenge 2026 (3rd), CGIT Technical Competition (Winner), IIIT HackOSoul (Top 50/642), and SIH Internal Round Qualified
 - **School Achievements** — NCC certificate, robotics certificates, debate, sports, and Higher Secondary (PCM) at Holy Cross, Byron Bazar

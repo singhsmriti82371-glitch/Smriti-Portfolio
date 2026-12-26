@@ -25,7 +25,7 @@ ALLOWED_SECTIONS = ("projects", "journey", "wins", "participated", "school", "ce
 DEFAULT_THEME = "bright"
 ALLOWED_THEMES = ("bright", "peach", "lavender", "sage")
 ALLOWED_IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
-MAX_UPLOAD_BYTES = 12 * 1024 * 1024
+MAX_UPLOAD_BYTES = 8 * 1024 * 1024
 
 app = FastAPI(title="Smriti Singh — Portfolio & Admin Studio", version="1.0.0")
 app.add_middleware(
@@ -127,8 +127,7 @@ def init_db_on_conn(conn: sqlite3.Connection) -> None:
             "Arduino", "Raspberry Pi", "ESP32-CAM", "IoT", "Debate", "Sports",
         ]
         certs = [
-            "NASA Space Apps Challenge — Galactic Problem Solver (2026)",
-            "Navonmesh 2026 — National Level Hackathon (SSIPMT × Qualcomm)",
+            "NASA Space Apps Challenge",
             "AI Training Certificate",
             "1st Position — Project Expo",
             "Avishkar Participation Certificate",
@@ -155,7 +154,7 @@ def init_db_on_conn(conn: sqlite3.Connection) -> None:
                 "https://github.com/singhsmriti82371-glitch",
                 "https://www.hackerrank.com/profile/singhsmriti82371",
                 "https://leetcode.com/u/Smriti_Singh_",
-                "/static/images/smriti-portrait.jpg",
+                "/static/images/desk.jpg",
                 "",
                 json.dumps(skills),
                 json.dumps(certs),
@@ -167,14 +166,19 @@ def init_db_on_conn(conn: sqlite3.Connection) -> None:
         ts = now_iso()
         seed_items = [
             # 1. PROJECTS (Things I've Built)
+            ("projects", "SkillLens AI", "Career Match & Interview Prep", "Live Web App", "2026",
+             "Standalone career matching app with resume PDF upload, What-If Skill Simulator, application tracker, cover note builder, and mock interview practice.",
+             "/static/images/desk.jpg", "https://skilllens-ai-0qq6.onrender.com",
+             "https://github.com/singhsmriti82371-glitch/SkillLens-AI",
+             ["Python", "JavaScript", "HTML", "CSS", "AI Prompt Engineering"], 0),
             ("projects", "GoldenMinute AI", "Emergency Crash Response", "Live Web App", "2026",
              "Road-crash detection with 3 separate role portals (Patient, Medical, Admin), offline vector map, escrow payout lock, and ICU readiness matching.",
-             "/static/images/goldenminute-dashboard.jpg", "https://goldenminute-ai-7b4v.onrender.com",
+             "/static/images/goldenminute.png", "https://goldenminute-ai-7b4v.onrender.com",
              "https://github.com/singhsmriti82371-glitch/GoldenMinuteAI",
              ["Python", "JavaScript", "HTML", "CSS", "Offline Map"], 1),
             ("projects", "CYBERNEXUS X", "Cyber Patrolling & Intelligence", "Live Web App", "2026",
              "Agentic AI investigation workspace with interactive intelligence graph, SHA-256 tamper-evident vault, and draft Section 79(3)(b) notice exports.",
-             "/static/images/cybernexus-dashboard.jpg", "https://cybernexus-x-jv8z.onrender.com",
+             "/static/images/cybernexus.jpg", "https://cybernexus-x-jv8z.onrender.com",
              "https://github.com/singhsmriti82371-glitch/CYBERNEXUS-X",
              ["Python", "JavaScript", "AI Prompt Engineering", "AI Agents"], 2),
             ("projects", "EARTHNEX AI", "Earth System Intelligence", "Live Web App", "2026",
@@ -184,7 +188,7 @@ def init_db_on_conn(conn: sqlite3.Connection) -> None:
              ["Python", "JavaScript", "HTML", "CSS", "NASA Data"], 3),
             ("projects", "Bridge AI", "Quad-Accessibility Emergency PWA", "Live PWA", "2026",
              "Inclusive emergency dispatch app designed for blind, deaf, non-verbal, and motor-impaired users with gestures, captions & live real-time alerts.",
-             "/static/images/lifebridge-dashboard.jpg", "https://bridge-ai-dvvy.onrender.com",
+             "/static/images/bridge.jpg", "https://bridge-ai-dvvy.onrender.com",
              "https://github.com/singhsmriti82371-glitch/Bridge-AI",
              ["Python", "JavaScript", "HTML", "CSS", "PWA", "MediaPipe"], 4),
             ("projects", "Smart Page Scanner", "IoT Automated Book Scanner", "Hardware", "2026",
@@ -194,7 +198,7 @@ def init_db_on_conn(conn: sqlite3.Connection) -> None:
              ["Python", "C", "Arduino Uno", "ESP32-CAM", "IR Sensor", "IoT"], 5),
             ("projects", "FACENOVA AI", "Face Liveness & Tracking", "Vision AI", "2026",
              "Real-time multi-face detection, tracking, and facial-challenge verification (blink, smile, head turn) powered by OpenCV & MediaPipe.",
-             "/static/images/coding-lifebridge.jpg", "",
+             "/static/images/desk.jpg", "",
              "https://github.com/singhsmriti82371-glitch/FACENOVA-AI",
              ["Python", "OpenCV", "MediaPipe", "AI Prompt Engineering"], 6),
 
@@ -204,59 +208,59 @@ def init_db_on_conn(conn: sqlite3.Connection) -> None:
              "/static/images/award.jpg", "", "", ["Winner", "Project Expo", "SSIPMT"], 1),
             ("wins", "Lenovo LEAP Challenge 2026", "Innovation Challenge", "3rd Place", "2026",
              "Secured podium finish (3rd position) presenting an innovative real-world tech solution at the Lenovo LEAP Challenge.",
-             "/static/images/hackathon-judging-1.jpg", "", "", ["Podium", "Lenovo LEAP", "Innovation"], 2),
+             "/static/images/hackathon.jpg", "", "", ["Podium", "Lenovo LEAP", "Innovation"], 2),
             ("wins", "CGIT Technical Competition", "Technical Winner", "Winner", "2026",
              "Winner in technical competition demonstrating strong problem solving, coding, and live prototype presentation.",
-             "/static/images/hackathon-judging-2.jpg", "", "", ["Winner", "CGIT", "Tech"], 3),
+             "/static/images/award.jpg", "", "", ["Winner", "CGIT", "Tech"], 3),
             ("wins", "IIIT HackOSoul", "Shortlisted Top 50 / 642", "Top 50", "2026",
              "Selected among the top 50 finalist teams out of 642 national applications at IIIT HackOSoul.",
-             "/static/images/iiit-naya-raipur-gate.jpg", "", "", ["Finalist", "IIIT", "Top 8%"], 4),
+             "/static/images/hackathon.jpg", "", "", ["Finalist", "IIIT", "Top 8%"], 4),
             ("wins", "Smart India Hackathon", "Internal Round Qualified", "Qualified", "2026",
              "Led team through the SIH college internal round with an architecture-backed, live demo prototype.",
-             "/static/images/iiit-podium-talk.jpg", "", "", ["SIH", "Team Lead"], 5),
+             "/static/images/desk.jpg", "", "", ["SIH", "Team Lead"], 5),
 
             # 3. HACKATHONS PARTICIPATED
             ("participated", "Smart India Hackathon (SIH)", "National Level", "Qualified", "2026",
              "Led problem statement analysis, full-stack architecture, and live prototype pitching.",
-             "/static/images/hackathon-judging-1.jpg", "", "", ["National", "Team Lead"], 1),
+             "/static/images/hackathon.jpg", "", "", ["National", "Team Lead"], 1),
             ("participated", "NASA Space Apps Challenge", "Global Hackathon", "Participant", "2026",
              "Explored open Earth & space datasets to build climate-aware data visualization concepts.",
-             "/static/images/cert-nasa-space-apps.jpg", "", "", ["NASA", "Open Data"], 2),
+             "/static/images/earthnex.jpg", "", "", ["NASA", "Open Data"], 2),
             ("participated", "IIT Bhilai Merge / Alpha", "IIT Hackathon", "Participant", "2026",
              "Collaborated under tight deadlines on AI-powered software engineering solutions.",
-             "/static/images/hackathon-judging-2.jpg", "", "", ["IIT Bhilai", "AI"], 3),
+             "/static/images/desk.jpg", "", "", ["IIT Bhilai", "AI"], 3),
             ("participated", "IIIT HackOSoul", "642 Teams Applied", "Top 50", "2026",
              "Competed against 642 teams nationwide and earned a spot in the top 50 finalist round.",
-             "/static/images/iiit-naya-raipur-gate.jpg", "", "", ["IIIT", "Top 50"], 4),
+             "/static/images/hackathon.jpg", "", "", ["IIIT", "Top 50"], 4),
             ("participated", "CSVTU Hack Paradise", "University Hackathon", "Participant", "2026",
              "Rapid prototyping and team pitching at the state university innovation hackathon.",
-             "/static/images/csvtu-campus-night.jpg", "", "", ["CSVTU", "Prototype"], 5),
+             "/static/images/award.jpg", "", "", ["CSVTU", "Prototype"], 5),
             ("participated", "CGIT Octocode & LEAP", "Inter-College Tech Events", "Winner", "2026",
              "Active competitor across Octocode and Lenovo LEAP innovation tracks.",
              "/static/images/scanner.jpg", "", "", ["CGIT", "Coding"], 6),
             ("participated", "NIT Youth Conclave", "National Tech Forum", "Participant", "2026",
              "Connected with builders, pitched student tech ideas, and sharpened product storytelling.",
-             "/static/images/iiit-podium-talk.jpg", "", "", ["NIT", "Leadership"], 7),
-            ("participated", "SSIPMT Navonmesh", "Qualcomm × SSIPMT Hackathon", "Participant", "2026",
-             "Participated in Navonmesh 2026 (Team RobotX), a National Level Hackathon organised by SSIPMT Raipur in collaboration with Qualcomm (Nov 1–2, 2026).",
-             "/static/images/cert-navonmesh-2026.jpg", "", "", ["SSIPMT", "Qualcomm", "RobotX"], 8),
+             "/static/images/award.jpg", "", "", ["NIT", "Leadership"], 7),
+            ("participated", "SSIPMT Navonmesh", "Campus Innovation Fest", "Participant", "2026",
+             "Presented working student projects and mentored team collaboration.",
+             "/static/images/desk.jpg", "", "", ["SSIPMT", "Campus"], 8),
 
             # 4. MY JOURNEY SO FAR
             ("journey", "Ashbourne Intelligence", "Full Stack Engineer · US", "Present", "Dec 2026 – Now",
              "Contributing across frontend and backend product engineering in a remote US environment.",
-             "/static/images/coding-lifebridge.jpg", "", "", ["Experience", "Full Stack"], 1),
+             "/static/images/desk.jpg", "", "", ["Experience", "Full Stack"], 1),
             ("journey", "CodeAlpha", "Frontend Developer Intern", "Internship", "Dec 2026",
              "Built responsive web interfaces and improved user-friendly UI/UX flows.",
-             "/static/images/cybernexus-dashboard.jpg", "", "", ["Internship", "Frontend"], 2),
+             "/static/images/cybernexus.jpg", "", "", ["Internship", "Frontend"], 2),
             ("journey", "CREWAVE", "Campus Ambassador · Raipur", "Leadership", "Dec 2026",
              "Represented student outreach, community building, and event coordination on campus.",
-             "/static/images/iiit-podium-talk.jpg", "", "", ["Community", "Leadership"], 3),
+             "/static/images/hackathon.jpg", "", "", ["Community", "Leadership"], 3),
             ("journey", "OnPoint Media", "Digital Marketing Experience", "Experience", "2026",
              "Worked on social content strategy, communication, and brand storytelling.",
-             "/static/images/campus-poster-frame.jpg", "", "", ["Marketing", "Content"], 4),
+             "/static/images/award.jpg", "", "", ["Marketing", "Content"], 4),
             ("journey", "SSIPMT, Raipur", "B.Tech CSE (AI)", "Education", "2025 – 2029",
              "Pursuing Computer Science & Engineering (AI) while leading hackathons and shipping live apps.",
-             "/static/images/csvtu-campus-night.jpg", "", "", ["B.Tech", "AI"], 5),
+             "/static/images/scanner.jpg", "", "", ["B.Tech", "AI"], 5),
             ("journey", "Holy Cross, Byron Bazar", "Higher Secondary (PCM)", "Education", "School",
              "Built strong foundations in Mathematics, Physics, debate, and sports.",
              "/static/images/award.jpg", "", "", ["PCM", "Raipur"], 6),
@@ -297,48 +301,24 @@ def init_db_on_conn(conn: sqlite3.Connection) -> None:
     if cur.execute("SELECT COUNT(*) FROM items WHERE section = 'certificates'").fetchone()[0] == 0:
         ts = now_iso()
         cert_seed = [
-            ("certificates", "NASA Space Apps Challenge", "Galactic Problem Solver", "Verified", "Nov 2026",
-             "2026 NASA Space Apps Challenge certificate proudly presented to Smriti Singh for outstanding participation and efforts to address challenges on Earth and in space (November 14–15, 2026).",
-             "/static/images/cert-nasa-space-apps.jpg", "", "", ["NASA", "Certificate", "Verified"], 1),
-            ("certificates", "Navonmesh 2026 — Qualcomm × SSIPMT", "Team RobotX · Participation & Badge", "Certificate", "Nov 2026",
-             "National Level Hackathon certificate and participant badge for Smriti Singh (Team RobotX), organised by SSIPMT Raipur in collaboration with Qualcomm (1st–2nd November 2026).",
-             "/static/images/cert-navonmesh-2026.jpg", "", "", ["Navonmesh", "Qualcomm", "RobotX"], 2),
-            ("certificates", "Speaking at IIIT Naya Raipur", "Stage Presentation", "Event Photo", "2026",
-             "Presenting on stage at the auditorium podium at IIIT Naya Raipur.",
-             "/static/images/iiit-podium-talk.jpg", "", "", ["IIIT Naya Raipur", "Speaking"], 3),
-            ("certificates", "IIIT Naya Raipur Campus", "Dr. SPM IIIT-NR Gate", "Event Photo", "2026",
-             "At the main gate of Dr. Shyama Prasad Mukherjee International Institute of Information Technology, Naya Raipur.",
-             "/static/images/iiit-naya-raipur-gate.jpg", "", "", ["IIIT Naya Raipur", "Campus"], 4),
-            ("certificates", "Hackathon Judging Round", "Live Team Demo", "Event Photo", "2026",
-             "Demonstrating our working prototype live in front of judges and faculty mentors during hackathon evaluation.",
-             "/static/images/hackathon-judging-1.jpg", "", "", ["Hackathon", "Pitch"], 5),
-            ("certificates", "Mentor Evaluation Session", "Technical Q&A", "Event Photo", "2026",
-             "Walkthrough and technical discussion with jury members during the project evaluation round.",
-             "/static/images/hackathon-judging-2.jpg", "", "", ["Hackathon", "Mentorship"], 6),
-            ("certificates", "Building LifeBridge AI", "Live Coding Session", "Behind the Scenes", "2026",
-             "Developing the FastAPI backend and accessibility flows for Bridge AI / LifeBridge AI during a build sprint.",
-             "/static/images/coding-lifebridge.jpg", "", "", ["LifeBridge AI", "FastAPI", "Coding"], 7),
-            ("certificates", "Campus Showcase Moment", "College Exhibition", "Campus Photo", "2026",
-             "Captured during a campus exhibition and creative showcase.",
-             "/static/images/campus-poster-frame.jpg", "", "", ["Campus", "Exhibition"], 8),
-            ("certificates", "University Campus — Evening", "CSVTU Bhilai", "Campus Photo", "2026",
-             "Evening view of Chhattisgarh Swami Vivekanand Technical University campus.",
-             "/static/images/csvtu-campus-night.jpg", "", "", ["CSVTU", "Campus"], 9),
+            ("certificates", "NASA Space Apps Challenge", "Certificate", "Verified", "2026",
+             "Replace this image with your real NASA Space Apps Challenge certificate photo in /admin.",
+             "/static/images/earthnex.jpg", "", "", ["NASA", "Certificate"], 1),
             ("certificates", "Lenovo LEAP Challenge 2026", "3rd Position Certificate", "3rd Place", "2026",
              "Replace this image with your real Lenovo LEAP 2026 certificate photo in /admin.",
-             "/static/images/award.jpg", "", "", ["Lenovo LEAP", "Winner"], 10),
+             "/static/images/award.jpg", "", "", ["Lenovo LEAP", "Winner"], 2),
             ("certificates", "SSIPMT Project Expo", "1st Position Certificate", "1st Place", "2026",
              "Replace this image with your real Project Expo 1st position certificate photo in /admin.",
-             "/static/images/award.jpg", "", "", ["Project Expo", "1st Place"], 11),
+             "/static/images/award.jpg", "", "", ["Project Expo", "1st Place"], 3),
             ("certificates", "AI Training Certificate", "Artificial Intelligence", "Certificate", "2026",
              "Replace this image with your real AI training certificate photo in /admin.",
-             "/static/images/desk.jpg", "", "", ["AI", "Training"], 12),
+             "/static/images/desk.jpg", "", "", ["AI", "Training"], 4),
             ("certificates", "Avishkar Certificate", "Participation Certificate", "Certificate", "2026",
              "Replace this image with your real Avishkar participation certificate photo in /admin.",
-             "/static/images/hackathon.jpg", "", "", ["Avishkar", "Innovation"], 13),
+             "/static/images/hackathon.jpg", "", "", ["Avishkar", "Innovation"], 5),
             ("certificates", "Arduino, IoT & Raspberry Pi", "Hardware Workshops", "Certificate", "2026",
              "Replace this image with your real Arduino, IoT & Raspberry Pi workshop certificates in /admin.",
-             "/static/images/scanner.jpg", "", "", ["Arduino", "IoT", "Raspberry Pi"], 14),
+             "/static/images/scanner.jpg", "", "", ["Arduino", "IoT", "Raspberry Pi"], 6),
         ]
         cur.executemany(
             """INSERT INTO items (
@@ -646,106 +626,11 @@ async def upload_photo(file: UploadFile = File(...), token: str = Depends(requir
     if not data:
         raise HTTPException(status_code=400, detail="Empty file")
     if len(data) > MAX_UPLOAD_BYTES:
-        raise HTTPException(status_code=413, detail="Image too large (max 12 MB)")
+        raise HTTPException(status_code=413, detail="Image too large (max 8 MB)")
     fname = f"upload_{uuid.uuid4().hex[:10]}{ext}"
     dest = UPLOAD_DIR / fname
     dest.write_bytes(data)
     return {"url": f"/static/uploads/{fname}", "filename": fname, "bytes": len(data)}
-
-
-@app.get("/api/admin/images")
-def list_images(token: str = Depends(require_admin)):
-    results: List[Dict[str, Any]] = []
-    images_dir = STATIC_DIR / "images"
-    for folder, prefix, source in ((UPLOAD_DIR, "/static/uploads/", "uploads"), (images_dir, "/static/images/", "images")):
-        if not folder.exists():
-            continue
-        files = sorted(
-            [f for f in folder.iterdir() if f.is_file() and f.suffix.lower() in ALLOWED_IMAGE_EXTS],
-            key=lambda p: p.stat().st_mtime,
-            reverse=True,
-        )
-        for f in files:
-            st = f.stat()
-            results.append({
-                "name": f.name,
-                "url": f"{prefix}{f.name}",
-                "source": source,
-                "bytes": st.st_size,
-            })
-    return {"images": results}
-
-
-class BackupImportIn(BaseModel):
-    profile: Optional[Dict[str, Any]] = None
-    items: Optional[List[Dict[str, Any]]] = None
-
-
-@app.post("/api/admin/import")
-def import_backup(payload: BackupImportIn, token: str = Depends(require_admin)):
-    conn = get_db()
-    cur = conn.cursor()
-    ts = now_iso()
-    if payload.profile:
-        p = payload.profile
-        theme = p.get("theme", DEFAULT_THEME)
-        if theme not in ALLOWED_THEMES:
-            theme = DEFAULT_THEME
-        cur.execute(
-            """UPDATE profile SET
-                name=?, greeting=?, headline=?, bio=?, location=?, college=?, email=?, phone=?, show_phone=?,
-                linkedin=?, github=?, hackerrank=?, leetcode=?, photo_url=?, resume_url=?, theme=?,
-                skills_json=?, certs_json=?, updated_at=?
-            WHERE id = 1""",
-            (
-                str(p.get("name", "Smriti Singh")).strip(),
-                str(p.get("greeting", "")).strip(),
-                str(p.get("headline", "")).strip(),
-                str(p.get("bio", "")).strip(),
-                str(p.get("location", "")).strip(),
-                str(p.get("college", "")).strip(),
-                str(p.get("email", "")).strip(),
-                str(p.get("phone", "")).strip(),
-                1 if p.get("show_phone") else 0,
-                str(p.get("linkedin", "")).strip(),
-                str(p.get("github", "")).strip(),
-                str(p.get("hackerrank", "")).strip(),
-                str(p.get("leetcode", "")).strip(),
-                str(p.get("photo_url", "")).strip(),
-                str(p.get("resume_url", "")).strip(),
-                theme,
-                json.dumps([str(s).strip() for s in (p.get("skills") or []) if str(s).strip()]),
-                json.dumps([str(c).strip() for c in (p.get("certs") or []) if str(c).strip()]),
-                ts,
-            ),
-        )
-    if payload.items is not None:
-        valid_items = [it for it in payload.items if isinstance(it, dict) and it.get("section") in ALLOWED_SECTIONS and str(it.get("title", "")).strip()]
-        cur.execute("DELETE FROM items")
-        for idx, it in enumerate(valid_items, start=1):
-            cur.execute(
-                """INSERT INTO items (
-                    section, title, subtitle, badge, date_label, description,
-                    image_url, live_url, code_url, tags_json, sort_order, updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-                (
-                    it["section"],
-                    str(it.get("title", "")).strip(),
-                    str(it.get("subtitle", "")).strip(),
-                    str(it.get("badge", "")).strip(),
-                    str(it.get("date_label", "")).strip(),
-                    str(it.get("description", "")).strip(),
-                    str(it.get("image_url", "")).strip(),
-                    str(it.get("live_url", "")).strip(),
-                    str(it.get("code_url", "")).strip(),
-                    json.dumps([str(t).strip() for t in (it.get("tags") or []) if str(t).strip()]),
-                    int(it.get("sort_order") or idx),
-                    ts,
-                ),
-            )
-    conn.commit()
-    conn.close()
-    return {"ok": True}
 
 
 @app.get("/api/admin/export")
